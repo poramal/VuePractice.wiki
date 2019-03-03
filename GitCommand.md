@@ -1,16 +1,73 @@
 # Gitコマンド
 
-## ステージングへ追加
+## バージョン確認
 
----
+```ps
+git --version
+```
+
+## ユーザー設定
+
+```ps
+git config --global user.name "ユーザー名"
+git config --global user.email メールアドレス
+```
+
+## ユーザー設定確認
+
+```ps
+git config --global --list
+```
+
+## ブランチ作成
+
+```ps
+git branch 新規ブランチ名
+```
+
+## ブランチ移動
+
+```ps
+git checkout 既存ブランチ名
+```
+
+## ブランチ作成＆ブランチ移動
+
+```ps
+git checkout 新規ブランチ名
+```
+
+## ブランチ確認
+
+```ps
+git branch
+```
+
+> アスタリスク(`*`)がついているブランチが現在選択中のブランチ
+
+## 現在のブランチ名を取得する
+
+以下のコマンドで、現在のブランチ名を表示できる。
+
+```ps
+git branch --contains=HEAD
+```
+
+branch コマンドの contains オプションは、指定したコミットを含むブランチのみを表示する。
+
+コミット指定を省略すると HEAD が指定されたとみなすので、以下でも上記コマンドと同じ意味になる。
+
+```ps
+git branch --contains
+```
+
+## ステージングへ追加
 
 ```ps
 git add .
 ```
 
 ## コミット
-
----
 
 ```ps
 git commit -m "コミットコメント"
@@ -30,24 +87,6 @@ git log -graph
 
 vscode拡張：Git historyを入れるとよい？
 
-## 現在のブランチ名を取得する
-
----
-
-以下のコマンドで、現在のブランチ名を表示できる。
-
-```ps
-git branch --contains=HEAD
-```
-
-branch コマンドの contains オプションは、指定したコミットを含むブランチのみを表示する。
-
-コミット指定を省略すると HEAD が指定されたとみなすので、以下でも上記コマンドと同じ意味になる。
-
-```ps
-git branch --contains
-```
-
 ## 特定の行がいつ変更されたか
 
 ```ps
@@ -60,7 +99,7 @@ vscode拡張：GitLensを入れたほうが良い？
 
 ---
 
-* 参考:<https://qiita.com/fukajun/items/41288806e4733cb9c342>
+参考 : <https://qiita.com/fukajun/items/41288806e4733cb9c342>
 
 * 変更ファイルを退避（コミット済のファイルは退避されない）
 
