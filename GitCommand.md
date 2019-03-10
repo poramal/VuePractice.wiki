@@ -43,7 +43,7 @@ git checkout 新規ブランチ名
 git branch
 ```
 
-> アスタリスク(`*`)がついているブランチが現在選択中のブランチ
+※アスタリスク(`*`)がついているブランチが現在選択中のブランチ
 
 ## ブランチ削除
 
@@ -124,10 +124,17 @@ git diff ブランチ名A:ファイル名A ブランチ名B:ファイル名B
 ## コミット履歴
 
 ```ps
-git log -graph
+git log --oneline --decorate --graph --branches --tags --remotes
 ```
 
-vscode拡張：Git historyを入れるとよい？
+--oneline: 1commit 1行のみログ表示  
+--decorate: branch名、tag名などの別名を表示  
+--graph: revision graphを表示  
+--branches: 他のbranchのlogも表示  
+--tags: tagを表示  
+--remotes: remote branchなどを表示
+
+> vscode拡張：Git historyを入れるとよい？
 
 ## 特定の行がいつ変更されたか
 
@@ -210,6 +217,20 @@ git remote remove 名前
     git stash pop "stash名"
     ```
 
+### git svn
+
+```sh
+svnserve -X --root C:\Work\Source\SVN\rep
+```
+
+`-X` は接続を一度だけ受け入れるオプション  
+`-d` は接続を何度も受け入れるオプション  
+`--root` にはSVNリポジトリのルートを指定する
+
+```sh
+git svn clone -s --prefix=svn/ svn://localhost hoge.git
+```
+
 ## SubVersionダイエット企画
 
 ### svnadmin dump
@@ -282,4 +303,12 @@ svnrdump dump file://192.168.117.220/svn/LBrosSrc/ | svndumpfilter include /trun
 svnrdump dump file://192.168.117.220/svn/LBrosSrc/ > fulldump.dat
 
 Get-Content fulldump.dat | svndumpfilter include /trunk/Btc_New > trunk_btcnew.dat
+
+' into a numberE200004: Could not convert ' 2
+```
+
+ローカルリポジトリのバックアップを取得する
+
+```sh
+svnadmin dump C:/Work/Source/SVN/rep/ > hoge.dump
 ```
