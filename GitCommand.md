@@ -231,6 +231,62 @@ svnserve -X --root C:\Work\Source\SVN\rep
 git svn clone -s --prefix=svn/ svn://localhost hoge.git
 ```
 
+リモートリポジトリの作成
+
+```sh
+cd all_remote.git
+git init --bare --shared
+```
+
+--bare
+
+最小限のリポジトリを作成する。もしGIT_DIR環境が設定されていなければ、現在のワーキング・ディレクトリが設定される。
+
+--shared
+
+Gitリポジトリが複数のユーザで共有されることを指定する。このオプションは、同じグループに属するユーザがそのリポジトリにpushすることを許可する。
+
+ブランチの移行
+
+```sh
+cd ../all.git
+git checkout -b release01 svn/release01
+git checkout -b release02 svn/release02
+git checkout -b release03 svn/release03
+git checkout master
+```
+
+```sh
+git remote add origin C:/Work/Source/Git/all_remote.git/
+git push -u origin --all
+```
+
+タグの移行
+
+```sh
+git tag release03/web svn/tags/web
+git tag release03/win svn/tags/win
+git tag release03/bat svn/tags/bat
+```
+
+```sh
+git push origin --tags
+```
+
+クローン
+
+```sh
+git clone C:/Work/Source/Git/all_remote.git/
+```
+
+フィルターブランチ
+
+```sh
+git filter-branch --subdirectory-filter web/ HEAD
+```
+
+タグもフィルターして、新規作成したリモートリポジトリにプッシュすれば分離完成？
+
 ## SubVersionダイエット企画
 
 ### svnadmin dump
