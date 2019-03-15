@@ -1,145 +1,160 @@
 # Gitコマンド
 
-## バージョン確認
+## 初期設定
+
+### バージョン確認
 
 ```ps
 git --version
 ```
 
-## ユーザー設定
+### ユーザー設定
 
 ```ps
 git config --global user.name "ユーザー名"
 git config --global user.email メールアドレス
 ```
 
-## ユーザー設定確認
+### ユーザー設定確認
 
 ```ps
 git config --global --list
 ```
 
-## ブランチ作成
+## クローン
+
+### hogehoge
+
+## リモートリポジトリ
+
+### リモートリポジトリ確認
+
+```ps
+git remote -v
+```
+
+### リモートリポジトリ追加
+
+```ps
+git remote add 名前 リモートURL
+```
+
+### リモートリポジトリ削除
+
+```ps
+git remote remove 名前
+```
+
+## ブランチ
+
+### ブランチ作成
 
 ```ps
 git branch 新規ブランチ名
 ```
 
-## ブランチ移動
+### ブランチ切替
 
 ```ps
 git checkout 既存ブランチ名
 ```
 
-## ブランチ作成＆ブランチ移動
+### ブランチ作成＆ブランチ移動
 
 ```ps
 git checkout -b 新規ブランチ名
 ```
 
-## ローカルブランチ確認
+### ブランチ確認
 
 ```ps
+# ローカルブランチ確認
 git branch
-```
 
-## リモートブランチ確認
-
-```ps
+# リモートブランチ確認
 git branch -r
-```
 
-## 全ブランチ確認
-
-```ps
+# 全ブランチ確認
 git branch -a
 ```
 
-※アスタリスク(`*`)がついているブランチが現在選択中のブランチ
+アスタリスク(`*`)がついているブランチが現在の作業ブランチ
 
-## ブランチ削除
+### ブランチ削除
 
 ```ps
+# 通常削除
 git branch -d 既存ブランチ名
-```
 
-## ブランチ削除（強制）
-
-```ps
+# 強制削除
 git branch -D 既存ブランチ名
 ```
 
-## 現在のブランチ名を取得する
-
-以下のコマンドで、現在のブランチ名を表示できる。
+### 現在のブランチ名を取得する
 
 ```ps
+# contains オプションは、指定したコミットを含むブランチのみを表示する
 git branch --contains=HEAD
-```
 
-branch コマンドの contains オプションは、指定したコミットを含むブランチのみを表示する。
-
-コミット指定を省略すると HEAD が指定されたとみなすので、以下でも上記コマンドと同じ意味になる。
-
-```ps
+# コミット指定を省略すると HEAD が指定されたとみなす
 git branch --contains
 ```
 
-## ファイルの変更をステージングへ追加
+## コミット
+
+### ステージングへ追加
 
 ```ps
+# ファイル単位
 git add ファイル名
-```
 
-## 全ての変更をステージングへ追加
-
-```ps
+# 全て
 git add .
 ```
 
-## コミット
+### ステージングに追加された変更をコミット
 
 ```ps
 git commit -m "コミットコメント"
 ```
 
-## 変更確認
+## 履歴・差異確認
+
+### 変更確認
 
 ```ps
 git status -s
 ```
 
-## 特定のファイルの変更履歴を確認
+### 変更履歴を確認
 
 ```ps
+# ファイルの変更履歴
 git log -p ファイル名
-```
 
-## 特定のフォルダの変更履歴を確認
-
-```ps
+# フォルダの変更履歴
 git log -p フォルダ名
 ```
 
-## 変更差異確認
+### 変更差異確認
 
 ```ps
 git diff
 ```
 
-## 異なるブランチの同じファイルを比較
+### 異なるブランチの同じファイルを比較
 
 ```ps
 git diff ブランチ名A ブランチ名B ファイル名
 ```
 
-## 異なるブランチの異なるファイルを比較
+### 異なるブランチの異なるファイルを比較
 
 ```ps
 git diff ブランチ名A:ファイル名A ブランチ名B:ファイル名B
 ```
 
-## コミット履歴
+### コミット履歴
 
 ```ps
 git log --oneline --decorate --graph --branches --tags --remotes
@@ -154,7 +169,7 @@ git log --oneline --decorate --graph --branches --tags --remotes
 
 > vscode拡張：Git historyを入れるとよい？
 
-## 特定の行がいつ変更されたか
+### 特定の行がいつ変更されたか
 
 ```ps
 git blame ファイル名
@@ -162,80 +177,55 @@ git blame ファイル名
 
 vscode拡張：GitLensを入れたほうが良い？
 
-## リモートリポジトリの確認
-
-```ps
-git remote -v
-```
-
-## リモートリポジトリの追加
-
-```ps
-git remote add 名前 リモートURL
-```
-
-## リモートリポジトリの削除
-
-```ps
-git remote remove 名前
-```
-
 ## Stash
-
----
 
 参考 : <https://qiita.com/fukajun/items/41288806e4733cb9c342>
 
-* 変更ファイルを退避（コミット済のファイルは退避されない）
+### 変更ファイルを退避（コミット済のファイルは退避されない）
 
-    ```ps
-    git stash save
-    ```
+```ps
+git stash save
+```
 
-    ※saveは省略可
+saveは省略可
 
-* 退避中のファイルを確認  
-    リスト表示
+### 退避中のファイルを確認  
 
-    ```ps
-    git stash list
-    ```
+```ps
+# リスト表示
+git stash list
 
-    ```ps
-    <stash名>: WIP on <stashを行ったブランチ名>: <ハッシュ> <コミットコメント>
-    ```
+# 変更内容も見たい場合
+git stash list -p
 
-    変更内容も見たい場合
+# 各変更について詳細に見たい場合
+git stash show "stash名"
 
-    ```ps
-    git stash list -p
-    ```
+# 実行結果
+<stash名>: WIP on <stashを行ったブランチ名>: <ハッシュ> <コミットコメント>
+```
 
-    さらに各変更について詳細に見たい場合
+### 変更内容を復活
 
-    ```ps
-    git stash show "stash名"
-    ```
+```ps
+git stash apply "stash名"
+```
 
-* 変更内容を復活
+### stashの削除
 
-    ```ps
-    git stash apply "stash名"
-    ```
+```ps
+git stash drop "stash名"
+```
 
-* stashの削除
+### 変更内容の復活とstashの削除を同時に行う
 
-    ```ps
-    git stash drop "stash名"
-    ```
+```ps
+git stash pop "stash名"
+```
 
-* 変更の復活とstashの削除を同時に行う
+## git svn
 
-    ```ps
-    git stash pop "stash名"
-    ```
-
-### git svn
+### svnserve
 
 ```sh
 svnserve -X --root C:\Work\Source\SVN\rep
@@ -246,27 +236,40 @@ svnserve -X --root \\192.168.117.220\svn
 `-d` は接続を何度も受け入れるオプション  
 `--root` にはSVNリポジトリのルートを指定する
 
+### clone
+
 ```sh
 git svn clone -s --prefix=svn/ svn://localhost hoge.git
 git svn clone -s --prefix=svn/ svn://localhost/LBrosSrc
 ```
 
-リモートリポジトリの作成
+内部では `init -> fetch` が実行されている。  
+`clone`は常に1~HEADを取得しようとするので、エラーで止まった際に途中から再開できない。
+
+### init -> fetch
+
+```sh
+git svn init -s --prefix=svn/ svn://localhost/LBrosSrc
+git svn fetch
+
+# エラーのリビジョンから再開
+git svn fetch -r リビジョン番号:HEAD
+```
+
+### リモートリポジトリの作成
 
 ```sh
 cd all_remote.git
 git init --bare --shared
 ```
 
---bare
-
+--bare  
 最小限のリポジトリを作成する。もしGIT_DIR環境が設定されていなければ、現在のワーキング・ディレクトリが設定される。
 
---shared
-
+--shared  
 Gitリポジトリが複数のユーザで共有されることを指定する。このオプションは、同じグループに属するユーザがそのリポジトリにpushすることを許可する。
 
-ブランチの移行
+### ブランチの移行
 
 ```sh
 cd ../all.git
@@ -281,7 +284,7 @@ git remote add origin C:/Work/Source/Git/all_remote.git/
 git push -u origin --all
 ```
 
-タグの移行
+### タグの移行
 
 ```sh
 git tag release03/web svn/tags/web
@@ -293,13 +296,13 @@ git tag release03/bat svn/tags/bat
 git push origin --tags
 ```
 
-クローン
+### クローン
 
 ```sh
 git clone C:/Work/Source/Git/all_remote.git/
 ```
 
-フィルターブランチ
+### フィルターブランチ
 
 ```sh
 git filter-branch --subdirectory-filter web/ HEAD
