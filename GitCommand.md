@@ -23,26 +23,73 @@ git config --global --list
 
 ## クローン
 
-### hogehoge
+### 通常のクローン
+
+```ps
+# カレントディレクトリにリモートリポジトリ名のディレクトリを作成
+git clone リモートリポジトリURL
+
+# カレントディレクトリに任意のディレクトリ名を作成
+git clone リモートリポジトリURL ディレクトリPATH
+```
+
+### クローンのオプション
+
+```ps
+# クローンして特定のブランチをワーキングツリーに展開（通常はmasterが展開）
+git clone -b ブランチ名 リモートリポジトリURL
+git clone -b ブランチ名 --single-branch リモートリポジトリURL
+
+# origin以外のリモート名を指定してクローン
+git clone -o origin以外のリモート名 リモートリポジトリURL
+
+# ベアリポジトリ（ワーキングディレクトリを持たないリポジトリ）としてクローン
+git clone --bare リモートリポジトリURL
+
+# ミラーとしてクローン
+git clone --mirror リモートリポジトリURL
+
+# 最新の履歴だけクローン
+git clone --depth 1 リモートリポジトリURL
+
+# サブモジュールも一緒にクローン
+git clone --recursive リモートリポジトリURL
+```
 
 ## リモートリポジトリ
 
 ### リモートリポジトリ確認
 
 ```ps
+# 簡易
+git remote
+
+# 詳細
 git remote -v
 ```
 
 ### リモートリポジトリ追加
 
 ```ps
-git remote add 名前 リモートURL
+git remote add リモート名 リモートリポジトリURL
+```
+
+### リモートリポジトリURL変更
+
+```ps
+git remote set-url リモート名 新リモートリポジトリURL
+```
+
+### リモートリポジトリ名変更
+
+```ps
+git remote rename 旧リモート名 新リモート名
 ```
 
 ### リモートリポジトリ削除
 
 ```ps
-git remote remove 名前
+git remote remove リモート名
 ```
 
 ## ブランチ
@@ -76,9 +123,9 @@ git branch -r
 
 # 全ブランチ確認
 git branch -a
-```
 
-アスタリスク(`*`)がついているブランチが現在の作業ブランチ
+# アスタリスク(`*`)がついているブランチが現在の作業ブランチ
+```
 
 ### ブランチ削除
 
@@ -158,16 +205,16 @@ git diff ブランチ名A:ファイル名A ブランチ名B:ファイル名B
 
 ```ps
 git log --oneline --decorate --graph --branches --tags --remotes
+
+# --oneline: 1commit 1行のみログ表示  
+# --decorate: branch名、tag名などの別名を表示  
+# --graph: revision graphを表示  
+# --branches: 他のbranchのlogも表示  
+# --tags: tagを表示  
+# --remotes: remote branchなどを表示
 ```
 
---oneline: 1commit 1行のみログ表示  
---decorate: branch名、tag名などの別名を表示  
---graph: revision graphを表示  
---branches: 他のbranchのlogも表示  
---tags: tagを表示  
---remotes: remote branchなどを表示
-
-> vscode拡張：Git historyを入れるとよい？
+vscode拡張：Git historyを入れるとよい？
 
 ### 特定の行がいつ変更されたか
 
@@ -185,9 +232,9 @@ vscode拡張：GitLensを入れたほうが良い？
 
 ```ps
 git stash save
-```
 
-saveは省略可
+# saveは省略可
+```
 
 ### 退避中のファイルを確認  
 
