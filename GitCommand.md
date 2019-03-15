@@ -221,6 +221,7 @@ git remote remove 名前
 
 ```sh
 svnserve -X --root C:\Work\Source\SVN\rep
+svnserve -X --root \\192.168.117.220\svn
 ```
 
 `-X` は接続を一度だけ受け入れるオプション  
@@ -229,6 +230,7 @@ svnserve -X --root C:\Work\Source\SVN\rep
 
 ```sh
 git svn clone -s --prefix=svn/ svn://localhost hoge.git
+git svn clone -s --prefix=svn/ svn://localhost/LBrosSrc
 ```
 
 リモートリポジトリの作成
