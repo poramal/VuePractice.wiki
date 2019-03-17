@@ -35,7 +35,7 @@ git clone リモートリポジトリURL ディレクトリPATH
 
 ### クローンのオプション
 
-```ps
+```sh
 # クローンして特定のブランチをワーキングツリーに展開（通常はmasterが展開）
 git clone -b ブランチ名 リモートリポジトリURL
 git clone -b ブランチ名 --single-branch リモートリポジトリURL
