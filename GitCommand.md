@@ -25,7 +25,7 @@ git config --global --list
 
 ### 通常のクローン
 
-```ps
+```pwsh
 # カレントディレクトリにリモートリポジトリ名のディレクトリを作成
 git clone リモートリポジトリURL
 
