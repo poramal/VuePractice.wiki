@@ -329,3 +329,23 @@ git stash drop "stash名"
 ```ps
 git stash pop "stash名"
 ```
+
+## リポリジトリの複製
+
+### 複製元のリモートリポジトリからクローン
+
+```pwsh
+$ git clone --mirror リモートリポリジトリURL
+```
+
+### リモートリポリジトリURLを複製先リモートリポリジトリURLに変更
+
+```pwsh
+$ git remote set-url リモート名 複製先リポリジトリURL
+```
+
+### 複製先のリモートリポジトリにプッシュ
+
+```pwsh
+$ git push --mirror リモート名
+```
