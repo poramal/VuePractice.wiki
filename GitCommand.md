@@ -4,20 +4,20 @@
 
 ### バージョン確認
 
-```ps
+```pwsh
 git --version
 ```
 
 ### ユーザー設定
 
-```ps
+```pwsh
 git config --global user.name "ユーザー名"
 git config --global user.email メールアドレス
 ```
 
 ### ユーザー設定確認
 
-```ps
+```pwsh
 git config --global --list
 ```
 
@@ -60,7 +60,7 @@ git clone --recursive リモートリポジトリURL
 
 ### リモートリポジトリ確認
 
-```ps
+```pwsh
 # 簡易
 git remote
 
@@ -70,25 +70,25 @@ git remote -v
 
 ### リモートリポジトリ追加
 
-```ps
+```pwsh
 git remote add リモート名 リモートリポジトリURL
 ```
 
 ### リモートリポジトリURL変更
 
-```ps
+```pwsh
 git remote set-url リモート名 新リモートリポジトリURL
 ```
 
 ### リモートリポジトリ名変更
 
-```ps
+```pwsh
 git remote rename 旧リモート名 新リモート名
 ```
 
 ### リモートリポジトリ削除
 
-```ps
+```pwsh
 git remote remove リモート名
 ```
 
@@ -96,25 +96,25 @@ git remote remove リモート名
 
 ### ブランチ作成
 
-```ps
+```pwsh
 git branch 新規ブランチ名
 ```
 
 ### ブランチ切替
 
-```ps
+```pwsh
 git checkout 既存ブランチ名
 ```
 
 ### ブランチ作成＆ブランチ移動
 
-```ps
+```pwsh
 git checkout -b 新規ブランチ名
 ```
 
 ### ブランチ確認
 
-```ps
+```pwsh
 # ローカルブランチ確認
 git branch
 
@@ -129,7 +129,7 @@ git branch -a
 
 ### ブランチ削除
 
-```ps
+```pwsh
 # 通常削除
 git branch -d 既存ブランチ名
 
@@ -139,7 +139,7 @@ git branch -D 既存ブランチ名
 
 ### 現在のブランチ名を取得する
 
-```ps
+```pwsh
 # contains オプションは、指定したコミットを含むブランチのみを表示する
 git branch --contains=HEAD
 
@@ -151,7 +151,7 @@ git branch --contains
 
 ### ステージングへ追加
 
-```ps
+```pwsh
 # ファイル単位
 git add ファイル名
 
@@ -161,7 +161,7 @@ git add .
 
 ### ステージングに追加された変更をコミット
 
-```ps
+```pwsh
 git commit -m "コミットコメント"
 ```
 
@@ -203,6 +203,7 @@ git tag -d 旧タグ名
 ```
 
 ### 過去のコミットに遡ってタグを作成
+
 ```pwsh
 git tag タグ名 コミットID
 ```
@@ -211,7 +212,7 @@ git tag タグ名 コミットID
 
 ### タグの作成をリモートに反映
 
-```ps
+```pwsh
 # 指定したタグをリモートリポジトリに反映
 git push リモート名 タグ名
 
@@ -221,7 +222,7 @@ git push リモート名 --tags
 
 ### タグの削除をリモートに反映
 
-```ps
+```pwsh
 git push リモート名 :タグ名
 ```
 
@@ -229,13 +230,13 @@ git push リモート名 :タグ名
 
 ### 変更確認
 
-```ps
+```pwsh
 git status -s
 ```
 
 ### 変更履歴を確認
 
-```ps
+```pwsh
 # ファイルの変更履歴
 git log -p ファイル名
 
@@ -245,25 +246,25 @@ git log -p フォルダ名
 
 ### 変更差異確認
 
-```ps
+```pwsh
 git diff
 ```
 
 ### 異なるブランチの同じファイルを比較
 
-```ps
+```pwsh
 git diff ブランチ名A ブランチ名B ファイル名
 ```
 
 ### 異なるブランチの異なるファイルを比較
 
-```ps
+```pwsh
 git diff ブランチ名A:ファイル名A ブランチ名B:ファイル名B
 ```
 
 ### コミット履歴
 
-```ps
+```pwsh
 git log --oneline --decorate --graph --branches --tags --remotes
 
 # --oneline: 1commit 1行のみログ表示  
@@ -278,7 +279,7 @@ vscode拡張：Git historyを入れるとよい？
 
 ### 特定の行がいつ変更されたか
 
-```ps
+```pwsh
 git blame ファイル名
 ```
 
@@ -286,11 +287,11 @@ vscode拡張：GitLensを入れたほうが良い？
 
 ## Stash
 
-参考 : <https://qiita.com/fukajun/items/41288806e4733cb9c342>
+参考 : <httpwsh://qiita.com/fukajun/items/41288806e4733cb9c342>
 
 ### 変更ファイルを退避（コミット済のファイルは退避されない）
 
-```ps
+```pwsh
 git stash save
 
 # saveは省略可
@@ -298,7 +299,7 @@ git stash save
 
 ### 退避中のファイルを確認  
 
-```ps
+```pwsh
 # リスト表示
 git stash list
 
@@ -314,19 +315,19 @@ git stash show "stash名"
 
 ### 変更内容を復活
 
-```ps
+```pwsh
 git stash apply "stash名"
 ```
 
 ### stashの削除
 
-```ps
+```pwsh
 git stash drop "stash名"
 ```
 
 ### 変更内容の復活とstashの削除を同時に行う
 
-```ps
+```pwsh
 git stash pop "stash名"
 ```
 
@@ -335,17 +336,17 @@ git stash pop "stash名"
 ### 複製元のリモートリポジトリからクローン
 
 ```pwsh
-$ git clone --mirror リモートリポリジトリURL
+git clone --mirror リモートリポリジトリURL
 ```
 
 ### リモートリポリジトリURLを複製先リモートリポリジトリURLに変更
 
 ```pwsh
-$ git remote set-url リモート名 複製先リポリジトリURL
+git remote set-url リモート名 複製先リポリジトリURL
 ```
 
 ### 複製先のリモートリポジトリにプッシュ
 
 ```pwsh
-$ git push --mirror リモート名
+git push --mirror リモート名
 ```
