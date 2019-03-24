@@ -2,7 +2,7 @@
 
 ## svnserve
 
-```sh
+```pwsh
 svnserve -X --root C:\Work\Source\SVN\rep
 svnserve -X --root \\192.168.117.220\svn
 ```
@@ -13,28 +13,53 @@ svnserve -X --root \\192.168.117.220\svn
 
 ## clone
 
-```sh
+```pwsh
 git svn clone -s --prefix=svn/ svn://localhost hoge.git
 git svn clone -s --prefix=svn/ svn://localhost/LBrosSrc
 ```
 
 内部では `init -> fetch` が実行されている。  
-`clone`は常に1~HEADを取得しようとするので、エラーで止まった際に途中から再開できない。
+`clone`は常に1~HEADを取得しようとするので、エラーで止まった際に途中から再開できない。  
+-s svn/trunk=master svn/branches=branches svn/tags=tags  
+-T svnのトランクディレクトリ  
+-t svnのタグディレクトリ  
+-b svnのブランチディレクトリ
+
+最新リビジョン  
+-r HEAD
+
+特定リビジョン  
+-r リビジョン番号
+
+リビジョン範囲  
+-r リビジョン番号:HEAD
+
+ディレクトリ除外  
+※以下はtrunk/backupディレクトリを除外  
+--ignore-paths="^trunk/backup"
 
 ## init -> fetch
 
-```sh
-git svn init -s --prefix=svn/ svn://localhost/LBrosSrc
+```pwsh
+git svn init --no-metadata -s --prefix=svn/ svn://localhost/LBrosSrc
 git svn fetch
 
 # エラーのリビジョンから再開
 git svn fetch -r リビジョン番号:HEAD
 ```
 
+--no-metadata SVNのメタ情報を含めない
+
+## ガベージコレクト
+
+```pwsh
+git gc --aggressive
+```
+
 ## リモートリポジトリの作成
 
-```sh
-cd all_remote.git
+```pwsh
+cd rep
 git init --bare --shared
 ```
 
@@ -46,40 +71,42 @@ Gitリポジトリが複数のユーザで共有されることを指定する�
 
 ## ブランチの移行
 
-```sh
+```pwsh
 cd ../all.git
 git checkout -b release01 svn/release01
 git checkout -b release02 svn/release02
 git checkout -b release03 svn/release03
+git checkout -b release04 svn/release04
+git checkout -b release05 svn/release05
 git checkout master
 ```
 
-```sh
-git remote add origin C:/Work/Source/Git/all_remote.git/
+```pwsh
+git remote add origin C:/Work/Source/Git/rep/
 git push -u origin --all
 ```
 
 ## タグの移行
 
-```sh
+```pwsh
 git tag release03/web svn/tags/web
 git tag release03/win svn/tags/win
 git tag release03/bat svn/tags/bat
 ```
 
-```sh
+```pwsh
 git push origin --tags
 ```
 
 ## クローン
 
-```sh
+```pwsh
 git clone C:/Work/Source/Git/all_remote.git/
 ```
 
 ## フィルターブランチ
 
-```sh
+```pwsh
 git filter-branch --subdirectory-filter web/ HEAD
 ```
 
