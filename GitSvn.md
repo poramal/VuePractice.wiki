@@ -107,6 +107,13 @@ git clone C:/Work/Source/Git/all_remote.git/
 ## フィルターブランチ
 
 ```pwsh
+# 全てのコミット履歴から、指定されたファイルを削除
+git filter-branch --tree-filter "rm -f ファイルパス" HEAD
+
+# 全てのコミット履歴から、指定されたディレクトリを削除
+git filter-branch --tree-filter "rm -f -r ディレクトリパス" HEAD
+
+# 全てのコミット履歴から、指定されたディレクトリのみ抽出
 git filter-branch --subdirectory-filter web/ HEAD
 ```
 
